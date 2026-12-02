@@ -245,10 +245,51 @@ function start(opt){
   if(view==="tile") buildTiles();
   remainStored=total;
   draw(total);
-  resume();
-  if(!opt.demo) keepAwake(true);
+  /* ⭐本物は、表示して止めたまま待つ。映した画面の「▶ スタート」で数え始める
+       （2026-12-02 本人「スタートボタンを押したら始まるじゃなくて、一度表示して、表示したところにスタートボタンが欲しい」）
+     見本（3〜5秒）は今までどおり、押したらすぐ動く */
+  if(opt.demo){ setReady(false); resume(); }
+  else { running=false; setReady(true); clearInterval(endIv); endIv=setInterval(function(){ if(isReady()) drawEnd(remainStored); else clearInterval(endIv); },1000); }
   if(opt.win) demoTimer=setTimeout(function(){ if(running) doneNow(); }, 2600);   // 5秒のうち2.6秒のところで「できた」
 }
+/* 待っている間＝下のボタンは「▶ スタート」だけ。始まったら一時停止・できた！ */
+function setReady(on){
+  $("goBtn").hidden=!on;
+  $("pauseBtn").hidden=on; $("doneBtn").hidden=on;
+}
+function isReady(){ return !$("runScreen").hidden && !$("goBtn").hidden; }
+$("goBtn").addEventListener("click",function(){
+  if(!isReady()) return;
+  clearInterval(endIv);
+  setReady(false);
+  resume();
+  keepAwake(true);
+  $("pauseBtn").focus();
+});
+
+/* ===== 右の小窓（2026-12-02 本人「右に小さな画面を作っておいて、その画面を大きくする方がいいかも」）
+   ＝映したときと同じ見え方（時間・赤・名前）。押すと「モニターで表示」と同じ ===== */
+function drawMini(){
+  var w=$("miniWin"); if(!w) return;
+  var t=num("inMin",99)*60+num("inSec",59);
+  var wa=$("warnOn").checked ? num("inWarnMin",99)*60+num("inWarnSec",59) : 0;
+  $("miniMin").textContent=pad(Math.floor(t/60));
+  $("miniSec").textContent=pad(t%60);
+  w.classList.toggle("red", wa>0 && t<=wa);
+  var it=findItem(loadedId), ttl=sampleOn ? sampleName : (it ? it.name : ""), tt=$("miniTitle");
+  if(ttl){
+    tt.textContent=ttl; tt.hidden=false; w.classList.add("has-title");
+    tt.style.setProperty("--tfs","calc(var(--S) * "+Math.min(0.075, 0.92/(ttl.length*1.1))+")");
+  }else{ tt.hidden=true; w.classList.remove("has-title"); }
+}
+["input","change","click"].forEach(function(ev){
+  document.addEventListener(ev,drawMini);   // ⚠requestAnimationFrame にすると、裏のタブで遅れる
+});
+$("miniWin").addEventListener("click",function(){ $("startBtn").click(); });
+$("miniWin").addEventListener("keydown",function(e){
+  if(e.key==="Enter" || e.key===" "){ e.preventDefault(); $("startBtn").click(); }
+});
+drawMini();
 /* ⭐スタートは自動で全画面（2026-09-24 本人「スタートしても全画面にならないよ。勝手になったほうがいいね」）
    ⚠全画面はボタンを押した直後しか頼めない（ブラウザの決まり）ので、押したその場で頼む */
 $("startBtn").addEventListener("click",function(){
@@ -401,7 +442,7 @@ $("pauseBtn").addEventListener("click",function(){
 });
 $("doneBtn").addEventListener("click",doneNow);
 $("backBtn").addEventListener("click",function(){
-  running=false; finished=true; cancelAnimationFrame(raf); clearTimeout(endTimer); clearTimeout(demoTimer);
+  running=false; finished=true; cancelAnimationFrame(raf); clearTimeout(endTimer); clearTimeout(demoTimer); clearInterval(endIv);
   clearFx();
   $("runScreen").classList.remove("framed"); $("demoBack").hidden=true; document.body.appendChild($("fx"));
   $("runScreen").hidden=true;
@@ -409,10 +450,10 @@ $("backBtn").addEventListener("click",function(){
   keepAwake(false);
   if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
 });
-/* スペース＝一時停止／さいかい */
+/* スペース＝スタート（待っている間）／一時停止／さいかい */
 document.addEventListener("keydown",function(e){
   if($("runScreen").hidden) return;
-  if(e.code==="Space"){ e.preventDefault(); $("pauseBtn").click(); }
+  if(e.code==="Space"){ e.preventDefault(); if(isReady()) $("goBtn").click(); else $("pauseBtn").click(); }
 });
 
 /* 全画面 */
