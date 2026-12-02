@@ -65,6 +65,22 @@
 .tm-try{margin-top:10px;font-size:.82rem;color:var(--ink-soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tm-try button{font-size:.82rem;padding:4px 12px}
 
+/* ===== 右の小窓（2026-12-02）＝1280×720 のモニターを縮めた形（ページの型 8-e・9-c）。押すと「モニターで表示」 ===== */
+.tm-side > .tm-card{flex:1 1 auto}
+.tm-mini{
+  position:relative;aspect-ratio:16/9;container-type:size;cursor:pointer;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#fdf3f6 0%,#f7f4fb 55%,#f2f7fb 100%);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+.tm-mini:hover,.tm-mini:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+/* 丸の大きさ＝映した画面と同じ割合（下のボタンのぶん＝720pxのうち150px） */
+.tm-mini .tm-stage{--S:min(78cqmin, 92cqw, 79cqh);margin-bottom:12cqh}
+.tm-mini.has-title .tm-stage{--S:min(78cqmin, 76cqw, 79cqh)}
+.tm-mini .tm-ring circle{stroke-width:8}
+.tm-mini.red .tm-ring .fg{stroke:var(--tm-red)}
+.tm-mini-tag{position:absolute;left:8px;bottom:8px;background:var(--pink);color:#fff;font-weight:700;font-size:10px;padding:3px 8px;border-radius:4px;line-height:1.3}
+
 .tm-start{text-align:center;margin:16px 0 0}
 .tm-start + .tm-hint.center{margin:6px 0 16px}
 .tm-start .primary{font-size:1.25rem;padding:14px 48px}
@@ -145,6 +161,10 @@
 .tm-b.done:hover{background:#b85c80}
 .tm-b.back{background:#fff;color:var(--ink-soft);border:1px solid var(--line)}
 .tm-b[disabled]{opacity:.35;pointer-events:none}
+/* 表示して待っている間の「▶ スタート」＝いちばん大きく（2026-12-02） */
+.tm-b.go{background:var(--pink);color:#fff;font-size:clamp(18px,3.4cqmin,30px);padding:.7em 2.4em}
+.tm-b.go:hover{background:#b85c80}
+.tm-b[hidden]{display:none}
 
 /* ===== 仕掛け ===== */
 .fx{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;container-type:size}

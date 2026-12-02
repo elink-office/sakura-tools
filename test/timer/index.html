@@ -29,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="stylesheet" href="../style.css?v=164">
-<link rel="stylesheet" href="timer.css?v=57">
+<link rel="stylesheet" href="timer.css?v=59">
 <!-- Google AdSense（2026-09-28 審査の前にそろえた） -->
 <!-- ⭐test ではアドセンスを止める（2026-10-17 本人「絶対testからcode外したほうがいいよ」）。🔴原本に入れるときは、この囲みを外して下の script の1行だけを残す
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9296990556079874" crossorigin="anonymous"></script>
@@ -48,7 +48,7 @@
   <!-- ⭐2文目（2026-09-24 本人「できたときや、間に合わなかったときの文字をオリジナルで設定できます。っていうのを上に入れてほしい」） -->
   <div class="intro i169">
     <div class="intro-txt">
-    <p class="lead">時間を打ち込んで、スタートを押すだけ。丸が減っていき、残りが少なくなると赤に変わります。<br>できたときや、間に合わなかったときの文字をオリジナルで設定できます。</p>
+    <p class="lead">時間を打ち込んで、モニターに表示してスタートを押すだけ。丸が減っていき、残りが少なくなると赤に変わります。<br>できたときや、間に合わなかったときの文字をオリジナルで設定できます。</p>
     <!-- ⭐演出を上に（2026-09-28 本人「できたときは、紙吹雪やくす玉が割れます／間に合わなかったときは、爆弾や火山が爆発します って入れておいて」）＝本人の文のまま -->
     <ul class="can-do">
       <li>できたときは、紙吹雪やくす玉が割れます</li>
@@ -87,6 +87,21 @@
     <p class="tm-msg" id="setMsg" role="alert"></p>
   </section>
 
+  <!-- ⭐右の列＝見本の小窓（16:9）＋②呼び出し（2026-12-02 本人「右に小さな画面を作っておいて、その画面を大きくする方がいいかも」「わかりやすいからね」「すぐできるならやってみて」）
+       ＝簡単スライド・連絡帳の板書と同じ「連絡帳の形」（ページの型 9-c）。小窓を押すと「モニターで表示」と同じ動き。控え＝_もどす/2026-12-02_タイマーに右の小窓を作る前 -->
+  <div class="tm-side">
+  <div class="tm-mini" id="miniWin" role="button" tabindex="0" aria-label="モニターで表示">
+    <div class="tm-stage tm-mini-stage">
+      <div class="tm-title" id="miniTitle" hidden></div>
+      <svg class="tm-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="bg" cx="50" cy="50" r="45"/>
+        <circle class="fg" cx="50" cy="50" r="45"/>
+      </svg>
+      <div class="tm-read"><span class="d" id="miniMin">03</span><span class="u">分</span><span class="d" id="miniSec">00</span><span class="u">秒</span></div>
+    </div>
+    <span class="tm-mini-tag">▶ モニターで表示</span>
+  </div>
+
   <section class="card tm-card tm-recall" id="recallRow">
     <h2><span class="step">2</span>呼び出し</h2>
     <div class="row tight tm-quick">
@@ -100,12 +115,14 @@
     <p class="tm-hint tm-recallnone">④で保存すると、ここから呼び出せます。</p>
   </section>
   </div>
+  </div>
 
 
   <!-- ⭐スタートは①②の下・中央ぞろえ（2026-09-24 本人「スタートボタンは中央揃えのまま」「ボタンは絶対にスクロールしたくない」「展開するとスタートがズレるのが嫌」）
        ⭐③仕掛けはスタートの下＝開いてもスタートは動かない（本人「仕掛けを④の上に」） -->
-  <p class="tm-start"><button type="button" class="primary" id="startBtn">▶ スタート</button></p>
-  <p class="tm-hint center">音は鳴りません。スタートするとモニター画面いっぱいに大きく出ます。</p>
+  <!-- ⭐押すと表示して止めたまま待つ。数え始めるのは映した画面の「▶ スタート」（2026-12-02 本人「モニターで表示にして」）。前の名前＝「▶ スタート」（押したらすぐ始まった） -->
+  <p class="tm-start"><button type="button" class="primary" id="startBtn">モニターで表示</button></p>
+  <p class="tm-hint center">音は鳴りません。モニター画面いっぱいに大きく出たら、画面の「▶ スタート」で始まります。</p>
 
   <details class="opt tm-fxbox" id="optFx">
     <summary><span class="step">3</span>仕掛け</summary>
@@ -181,8 +198,8 @@
       <p>🔒 <strong>保存先もインターネットではありません。</strong>使っている端末のブラウザの中だけに残るので、ほかの人からは見えません。パソコン・タブレット・スマホ、どれでも同じです。</p>
       <ul>
         <li><strong>名前を付けて、<b style="font-size:inherit">20件</b>まで保存できます。</strong></li>
-        <li>呼び出すのは、②呼び出しの<strong>「このデータを自動入力」</strong>から。時間・仕掛けが入るので、あとは「スタート」を押すだけです。</li>
-        <li>呼び出したデータの名前は、スタートしたとき時計の右に出ます。</li>
+        <li>呼び出すのは、②呼び出しの<strong>「このデータを自動入力」</strong>から。時間・仕掛けが入るので、あとは「モニターで表示」から「▶ スタート」を押すだけです。</li>
+        <li>呼び出したデータの名前は、モニターで表示したとき時計の右に出ます。</li>
       </ul>
     </div>
 
@@ -238,7 +255,7 @@
         <li>間に合ったとき（「できた」を押したとき）は、紙吹雪・花火・くす玉から選べます。</li>
         <li>時間切れのとき（0になったとき）は、爆弾・火山・火山（ドッカーン）・幕から選べます。爆弾は、小さい爆弾を4個まで増やせます（ドン・ドン…と先に爆発して、最後に大きいのがドーン）。</li>
         <li>くす玉の垂れ幕と、幕の前の言葉は、自分で打てます。<code>/</code> を入れたところで2行になります。</li>
-        <li>③はたたんだままスタートできます。<b>何が出るかを見せずに</b>始められます。</li>
+        <li>③はたたんだまま表示できます。<b>何が出るかを見せずに</b>始められます。</li>
         <li>「見本：間に合ったとき」「見本：時間切れのとき」を押すと、本番と同じ画面を、横長（16:9）の枠の中で確かめられます。見本の時間はサンプルです。「間に合ったとき」は途中で自動で「できた」になります。</li>
       </ul>
 
@@ -270,16 +287,16 @@
 
       <h3>動かしているとき</h3>
       <ul>
-        <li>スタートを押すと、モニター画面いっぱいに出ます。</li>
-        <li>ボタンは、下に一時停止（もう一度押すと再開）・できた（間に合ったとき）の2つ、右上に「✕ とじる」（設定の画面へ）です。</li>
-        <li>パソコンなら、スペースキーでも一時停止と再開ができます。</li>
+        <li>「モニターで表示」を押すと、モニター画面いっぱいに出て、<b>止まったまま待ちます</b>。準備ができたら、画面の下の「▶ スタート」で始まります。</li>
+        <li>始まると、下のボタンは一時停止（もう一度押すと再開）・できた（間に合ったとき）の2つになります。右上は「✕ とじる」（設定の画面へ）です。</li>
+        <li>パソコンなら、スペースキーでもスタート・一時停止・再開ができます。</li>
         <li>動いているあいだは、画面が暗くならないようにしています（対応している機種のみ）。</li>
       </ul>
 
       <h3>保存について</h3>
       <ul>
         <li>最後に入れた内容は、自動で残ります。次に開いたときも、そのまま使えます。</li>
-        <li>④で名前を付けると、<b>20件まで</b>保存できます。呼び出すのは②の「このデータを自動入力」から。呼び出した名前は、スタートすると時計の右に出ます。</li>
+        <li>④で名前を付けると、<b>20件まで</b>保存できます。呼び出すのは②の「このデータを自動入力」から。呼び出した名前は、モニターで表示すると時計の右に出ます。</li>
         <li>保存したものは、使っている端末の中だけに残り、インターネットには送りません。名簿のような個人の情報を入れる欄もありません。だから、学校や職場の端末でも安心して使えます。</li>
       </ul>
     </div>
@@ -338,7 +355,9 @@
     <div class="tm-result" id="result" hidden></div>
   </div>
   <!-- ⭐下のボタンは2つ＝一時停止／できた（2026-09-24 本人「私もボタン3つだと思う」→ 2026-09-27「もどる」は右上の「✕ とじる」にまとめた＝約束事） -->
+  <!-- ⭐本物は表示したら止めて待つ＝「▶ スタート」だけを出す。押すと一時停止・できた！に変わる（2026-12-02 本人） -->
   <div class="tm-btns" id="runBtns">
+    <button type="button" class="tm-b go" id="goBtn" hidden>▶ スタート</button>
     <button type="button" class="tm-b pause" id="pauseBtn">❚❚ 一時停止</button>
     <button type="button" class="tm-b done" id="doneBtn">✔ できた！</button>
   </div>
@@ -349,7 +368,7 @@
 
 <footer class="noprint" data-site-footer></footer>
 
-<script src="timer.js?v=80"></script>
+<script src="timer.js?v=83"></script>
 <script src="../tip.js?v=3"></script>
 </body>
 </html>
