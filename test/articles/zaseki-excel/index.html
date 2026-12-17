@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow" data-test><!-- ⭐test だけの1行（原本に入れるときに消す）。site.js はこれを見てテスト版の印を出す -->
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" href="../../favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SAKURA tools">
+<meta property="og:title" content="座席表をエクセルで作る方法｜名簿を貼るだけのテンプレート付き">
+<meta property="og:description" content="エクセルで教室の座席表を作る手順を、名簿の準備から印刷まで解説。名簿を貼ると座席に名前が入るテンプレート付き。席替えは乱数の並べ替えで終わります。30人・35人・40人の教室にも合わせられます。">
+<meta property="og:url" content="https://sakura-tools.com/articles/zaseki-excel/">
+<meta property="og:image" content="https://sakura-tools.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google AdSense -->
+<!-- ⭐test ではアドセンスを止める（2026-10-17 本人「絶対testからcode外したほうがいいよ」）。🔴原本に入れるときは、この囲みを外して下の script の1行だけを残す
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9296990556079874" crossorigin="anonymous"></script>
+（囲みここまで） -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GCK29PTKBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GCK29PTKBG');
+</script>
+<title>座席表をエクセルで作る方法｜名簿を貼るだけのテンプレート付き</title>
+<meta name="description" content="エクセルで教室の座席表を作る手順を、名簿の準備から印刷まで解説。名簿を貼ると座席に名前が入るテンプレート付き。席替えは乱数の並べ替えで終わります。30人・35人・40人の教室にも合わせられます。">
+<link rel="stylesheet" href="../../style.css?v=164">
+<link rel="stylesheet" href="../articles.css?v=45">
+</head>
+<body>
+<!-- ⭐記事5本目（2026-12-15 本人「1つ記事足して、アドセンス出そう」→「Aの座席表Excel」）＝/articles/zaseki-excel/
+     原稿＝C:\ゆうこ社\制作室\成果物\記事\2026-12-15_記事原案_座席表をExcelで作る方法.md（第1版・本人の確認前）
+     テンプレート＝このフォルダの zaseki-template.xlsx（元＝制作室\成果物\記事\2026-12-15_座席表テンプレート_zaseki-excel.xlsx）
+     図＝img/articles/zaseki-excel/（テンプレートに36人の見本の名前を入れて Excel から書き出した） -->
+<header class="site-head">
+  <div class="wrap" data-site-head></div><!-- ⭐ロゴ・右上の4つ・ツール一覧のボタンは site.js が出す（2026-10-22） -->
+  <div class="site-sub"><div class="wrap"><span class="now-long">記事</span><span class="now-short">記事</span></div></div>
+</header>
+<script src="../../site.js?v=10"></script>
+
+<main class="wrap yomu art2">
+<article class="art">
+
+  <h1>座席表をエクセルで作る方法｜名簿を貼るだけのテンプレート付き</h1>
+  <p class="meta">2026.12.15　さくらツールズ</p>
+
+  <div class="lead-box">
+    <p>新年度や学期の始まり、席替えのたびに座席表を作り直していませんか。</p>
+    <div class="nayami">
+    <p>名前を1マスずつ打ち直す。<br>
+    貼り付けたら、マスの大きさがそろわない。<br>
+    印刷したら、最後の列だけ2枚目に出てしまう。</p>
+    </div>
+    <p>座席表づくりは、毎回ほとんど同じ作業のくり返しです。<br>
+    それなのに、手で打つたびに打ちまちがいの心配がついて回ります。</p>
+    <p>エクセルで座席表を作るなら、<mark class="pen"><strong>名簿のシートと座席のシートを分けて、式でつなぐ</strong></mark>のがいちばんの近道。<br>
+    名簿を貼れば座席に名前が入り、席替えも名簿を並べ替えるだけです。<br>
+    名前の打ち直しは、1回もいりません。</p>
+    <div class="wakaru">
+      <p class="wakaru-t">この記事でわかること</p>
+      <ul>
+        <li>名簿と座席をつなぐ、エクセルの座席表の作り方</li>
+        <li>乱数を使った席替えのしかた</li>
+        <li>A4の1枚に収める印刷の設定</li>
+      </ul>
+    </div>
+    <p>班分けや先生から見た向きのように、エクセルでは手間がかかるところは、<strong>このサイトの無料の席替えツール「<a href="../../seat/">教室の席替えメーカー</a>」で作成する方法</strong>も紹介します。<br>
+    どちらも名簿を貼るところから始まるので、座席表の作り直しは名簿を貼る数秒で済むようになります。</p>
+  </div>
+
+  <nav class="mokuji" aria-label="目次">
+    <p class="mokuji-t">目次</p>
+    <ol>
+      <li><a href="#kansei">エクセルの座席表の完成形</a></li>
+      <li><a href="#meibo">名簿シートの準備</a></li>
+      <li><a href="#shiki">名簿と座席をつなぐ式</a></li>
+      <li><a href="#sekigae">席替えは乱数で並べ替え</a></li>
+      <li><a href="#insatsu">1枚に収める印刷設定</a></li>
+      <li><a href="#template">座席表のExcelテンプレート</a></li>
+      <li><a href="#tema">エクセルだと手間な作業</a></li>
+      <li><a href="#matome">まとめ</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="kansei">エクセルの座席表の完成形</h2>
+  <p>作るのは、シートが2枚のファイルです。</p>
+  <ul>
+    <li><strong>名簿シート</strong>：出席番号と名前を並べた表。ふだん使っている名簿をそのまま貼る</li>
+    <li><strong>座席シート</strong>：教室の机の並びどおりにマスを並べた表。マスには式が入っていて、名簿から名前を持ってくる</li>
+  </ul>
+  <figure class="zu">
+    <img src="../../img/articles/zaseki-excel/zaseki-excel-zaseki.png?v=2" width="1008" height="724" loading="lazy" alt="エクセルの座席シート。上に教卓、その下に6列×7行のマスがあり、いちばん前の列に左から相沢ゆい、石田そうた、上野はると…と名前が入り、いちばん後ろの列が空いている">
+    <figcaption>座席シート。名前は名簿シートから式で入っている</figcaption>
+  </figure>
+  <p>座席シートには、名前を直接打ちません。<br>
+  名前を置くのは名簿シートだけ。<br>
+  名簿を直せば座席表も直り、名簿を並べ替えれば席替えになります。</p>
+
+  <h2 id="meibo">名簿シートの準備</h2>
+  <p>名簿シートには、A列に出席番号、B列に名前を入れます。<br>
+  C列の「乱数」は、あとで席替えに使う列です。</p>
+  <figure class="zu">
+    <img src="../../img/articles/zaseki-excel/zaseki-excel-meibo.png?v=3" width="336" height="252" loading="lazy" alt="エクセルの名簿シート。番号・名前・乱数の3列に、1 相沢ゆい、2 石田そうた…と並び、乱数の列に1から42までの数が入っている" style="max-width:336px">
+    <figcaption>名簿シート。番号・名前・乱数の3列</figcaption>
+  </figure>
+  <p>名前は、校務の名簿やほかのエクセルからコピーして貼り付けてかまいません。<br>
+  気をつけたいのは、名字と名前の間のスペースです。<br>
+  全角と半角がまざっていると、座席表で名前の見た目がそろわなくなります。<br>
+  そろえ方は「<a href="../space-name/">名前のスペースは全角？半角？</a>」で紹介しています。</p>
+
+  <!-- ⭐「座席のマスの作り方」の段（マスの大きさ・罫線と教卓・名前の字の大きさ）は外した（2026-12-17 本人「座席のマスを作るのH2は全部丸っと不要」） -->
+  <h2 id="shiki">名簿と座席をつなぐ式</h2>
+  <p>座席のマスを作成したエクセルのシートを使って、名簿とつなぎます。<br>
+  座席のマスに、名簿のセルを指す式を入れていきます。<br>
+  いちばん前の列の左の席を出席番号1番にするなら、そのマスの式はこうです。</p>
+  <p class="shiki">=名簿!B2</p>
+  <p>右どなりの席は <code>=名簿!B3</code>、その右は <code>=名簿!B4</code>。<br>
+  名簿の行を1つずつずらして入れていきます。<br>
+  前の列の右はしまで入れたら、次の列の左の席へ。<br>
+  こうしておくと、人数が席より少ないときに空くのは、いちばん後ろの席になります。</p>
+  <p>名簿の人数が席の数より少ないと、余った席に「0」と出てしまいます。<br>
+  空いた席を空白のままにしたいときは、次の式にします。</p>
+  <p class="shiki">=IF(名簿!B2="","",名簿!B2)</p>
+  <p>「名簿のB2が空なら空白、そうでなければB2の名前」という意味の式です。<br>
+  全部の席に式を入れる作業は、最初の1回だけ。<br>
+  テンプレートには、42席ぶんの式が入っています。</p>
+
+  <h2 id="sekigae">席替えは乱数で並べ替え</h2>
+  <p>席替えは、名簿シートの順番を入れかえるだけでできます。<br>
+  座席シートの式は名簿の「何行目」を見ているので、名簿の順番が変われば座席も変わるからです。</p>
+  <ol>
+    <li>名簿シートのC2に <code>=IF(B2="","",RANDBETWEEN(1,42))</code> と入れ、名簿の最後の行までコピーする</li>
+    <li>A列〜C列の、名前が入っている行を選ぶ</li>
+    <li>［データ］タブ →［並べ替え］で、「乱数」を「小さい順」に並べ替える</li>
+  </ol>
+  <figure class="zu">
+    <img src="../../img/articles/zaseki-excel/zaseki-excel-sekigae.png?v=3" width="1008" height="724" loading="lazy" alt="乱数で名簿を並べ替えたあとの座席シート。名前の並びがばらばらに入れかわっている">
+    <figcaption>乱数で並べ替えたあとの座席シート</figcaption>
+  </figure>
+  <p>RANDBETWEEN関数は、決めた範囲の中から、整数をでたらめに1つ出す関数です。<br>
+  <code>RANDBETWEEN(1,42)</code> なら、1から42までのくじを1人1枚引くイメージ。<br>
+  数が小さい人から順に、前の列の左の席から入っていきます。</p>
+  <p>2人以上が同じ数を引くこともありますが、そのまま並べ替えて大丈夫です。<br>
+  くじの数は席の番号ではなく、並べる順番を決めるためだけの数だからです。</p>
+  <p>シートが計算し直されるたびに数が変わるので、もう一度並べ替えれば、また別の席順になります。<br>
+  出席番号順に戻したいときは、「番号」の列で小さい順に並べ替えれば元どおり。</p>
+
+  <h2 id="insatsu">1枚に収める印刷設定</h2>
+  <p>座席表を印刷すると、右の列や下の行だけ2枚目に出てしまうことがあります。<br>
+  1枚に収めるには、拡大縮小の設定を使います。</p>
+  <ol>
+    <li>［ページ レイアウト］タブを開く</li>
+    <li>拡大縮小の［横］（幅）と［縦］（高さ）を、どちらも「1ページ」にする</li>
+    <li>横長の教室なら、［印刷の向き］を「横」にする</li>
+  </ol>
+  <p>印刷の画面（Ctrl＋P）で、「拡大縮小なし」を「シートを1ページに印刷」に変えても同じです。<br>
+  小さく縮みすぎて読みにくいときは、用紙の向きを変えるか、列の幅を少し狭くしましょう。</p>
+
+  <!-- ⭐テンプレートは下のほう（2026-12-15 本人「Excelのダウンロードは下の方に置きたい」）。2026-12-17 本人「Excelテンプレートは一つ上」＝「エクセルだと手間な作業」の前へ。リンクのすぐ後に「テンプレートより楽なのは席替えメーカー」と書く。ボタンにせず文の中のリンク＝最後のボタンは席替えメーカー1つ -->
+  <h2 id="template">座席表のExcelテンプレート</h2>
+  <p>ここまでの手順を、自分でいちから作るのは大変です。<br>
+  式を42席ぶん入れたり、印刷を1枚に収めたりと、慣れていないと難しいところもあります。</p>
+  <p>そこで、この記事の手順で作ったエクセルの座席表を、テンプレートにしました。<br>
+  手元にエクセルで残しておきたいときに使ってください。</p>
+  <ul>
+    <li><strong>名簿シート</strong>：A列に出席番号、B列に名前を貼る</li>
+    <li><strong>座席シート</strong>：名簿の順に、前の列の左から右へ名前が入る（6列×7行・42席まで・人数が少ないときは後ろの席が空く）</li>
+    <li><strong>印刷</strong>：A4横の1枚に収まる設定ずみ</li>
+  </ul>
+  <p><a href="zaseki-template.xlsx" download>座席表のテンプレートを無料でダウンロード（Excel）</a></p>
+  <p>列や行を自分の教室に合わせたいときは、座席シートのマスを足したり消したりして、式を入れ直してください。</p>
+  <p>ただ、<strong><mark class="pen">テンプレートよりも楽に作れるのが、このサイトの無料ツール</mark>「<a href="../../seat/">教室の席替えメーカー</a>」です。</strong><br>
+  エクセルの名簿を貼るだけで、班分けや先生から見た向きまで、ボタンで作れます。</p>
+
+  <h2 id="tema">エクセルだと手間な作業</h2>
+  <p>エクセルのテンプレートを使えば、名簿を貼る・席替えをする・印刷する、の3つはできます。<br>
+  ただ、教室の座席表には、ほかにも調整したいことや、設定したいことがあるはずです。</p>
+  <ul>
+    <li><strong>班分け</strong>：4人班や3人班に合わせて色を分けるには、マスを1つずつ塗る</li>
+    <li><strong>離したい組・前にしたい子</strong>：乱数の並べ替えでは、条件をつけられない</li>
+    <li><strong>先生から見た向き</strong>：教卓側から見た座席表は、前後と左右を逆にしたシートをもう1枚作る</li>
+    <li><strong>モニターに映す</strong>：教室のテレビに映して、その場で席を入れかえるのは難しい</li>
+  </ul>
+  <p>こうした作業は、<a href="../../seat/">教室の席替えメーカー</a>に任せられます。<br>
+  エクセルの名前の名簿をそのままコピーして、このツールに貼り付けるだけです。</p>
+  <p>名簿は使っている端末の中だけで処理していて、外へは送りません。<br>
+  ツールに貼り付けても安心な理由は「<a href="../no-server/">名簿をネットのツールにコピペして大丈夫？</a>」で説明しています。</p>
+  <p>班の色分けも、離す組・前の席の指定も、教卓から見た向きのPDFも、ボタンで作れます。<br>
+  登録も不要なので、安心してお使いいただけます。</p>
+  <figure class="zu">
+    <a href="../../seat/"><img src="../../img/sample/seat-sample.png?v=6" width="1280" height="720" loading="lazy" alt="教室の席替えメーカーの画面。班ごとに色分けした座席表"></a>
+    <figcaption>教室の席替えメーカー（押すと開きます）</figcaption>
+  </figure>
+
+  <section class="matome">
+    <h2 id="matome">まとめ</h2>
+    <p>エクセルの座席表は、名簿と座席を分けて、式でつなぐのがいちばん手間のかからない作り方です。</p>
+    <ul>
+      <li>名前は名簿シートにだけ置き、座席シートは式で名前を持ってくる</li>
+      <li>席替えは、RANDBETWEEN関数のくじの数で名簿を並べ替える</li>
+      <li>印刷は、拡大縮小で横も縦も「1ページ」</li>
+    </ul>
+    <p>班分けや先生用の向きまで考えるなら、<a href="../../seat/">教室の席替えメーカー</a>に名簿を貼るのがいちばんの近道です。<br>
+    エクセルで手元に残したいときは、上のテンプレートも使えます。</p>
+    <p class="cta"><a href="../../seat/">教室の席替えメーカーを使ってみる</a></p>
+    <ul class="cta-more">
+      <li><a href="../../seki/">席次表</a></li>
+      <li><a href="../../bus/">バスの座席表</a></li>
+      <li><a href="../../shinkansen/">新幹線の座席表</a></li>
+      <li><a href="../../random/">ランダム指名</a></li>
+    </ul>
+  </section>
+
+  <section class="sanko">
+    <p class="sanko-t">参考</p>
+    <ul>
+      <li><a href="https://support.microsoft.com/ja-jp/excel/functions/randbetween-function" target="_blank" rel="noopener">Microsoft サポート「RANDBETWEEN 関数」</a></li>
+      <li><a href="https://support.microsoft.com/ja-jp/excel/sort-data-in-a-range-or-table-in-excel" target="_blank" rel="noopener">Microsoft サポート「Excel の範囲または表のデータを並べ替える」</a></li>
+      <li><a href="https://support.microsoft.com/ja-JP/excel/scale-a-worksheet" target="_blank" rel="noopener">Microsoft サポート「ワークシートの拡大/縮小」</a></li>
+    </ul>
+  </section>
+
+  <div class="t-ad"></div>
+
+  <p class="after"><a href="../">← 記事一覧へ</a>　<a href="../../seat/">教室の席替えメーカーへ</a></p>
+</article>
+  <aside class="toc-side" aria-label="目次"></aside>
+</main>
+
+<footer data-site-footer></footer>
+<script src="../articles.js?v=9"></script>
+</body>
+</html>

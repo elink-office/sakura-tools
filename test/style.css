@@ -45,6 +45,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
    ⚠overflow-x:hidden は position:sticky（ヘッダー）を壊すことがあるので clip を使う。
    ⭐横に動かしたい場所（明細の表など）は、その要素に overflow-x:auto を付ける */
 html{overflow-x:clip}
+/* ⭐リンクの色はサイト全体で桜色1本（2026-12-17 本人「ページ全部で同じ色に」「青ではない」）。
+   ⚠前は色を決めていないリンクがブラウザの標準の青（訪問後は紫）で出ていた（記事の本文・運営者情報・お問い合わせの案内など）。
+   ⭐いちばん弱い指定（a だけ）にしてある＝色を決めてあるリンク（ヘッダー・道しるべ・ボタン・カード・関連記事）は今までどおり */
+a{color:var(--pink)}
 body{
   margin:0; padding:0;
   /* ⭐サイトの地の文はこの1本（2026-09-08 本人「まずはフォント変えて」）。
@@ -520,6 +524,21 @@ details.howto .body > p.sub + ul{margin-top:5px}
 .tools b{display:block;font-size:1.05rem;margin-bottom:4px}
 .tools small{color:var(--ink-soft)}
 .tools .soon{opacity:.55}
+
+/* 教えるボタン（シェア）＝フッターのすぐ上・中央（2026-10-30・中身は site.js の drawShare） */
+.share{margin:32px auto 0;text-align:center;max-width:640px;padding:0 12px}
+.share-h{margin:0 0 10px;font-weight:bold;font-size:.95rem;color:var(--ink)}
+.share-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.share-btns a,.share-btns button{
+  display:inline-flex;align-items:center;justify-content:center;min-width:96px;height:40px;padding:0 16px;
+  border-radius:999px;font-size:.9rem;font-weight:bold;text-decoration:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--pink-light);background:#fff;color:var(--ink)
+}
+.share-btns .share-x{background:#000;border-color:#000;color:#fff}
+.share-btns .share-line{background:#06c755;border-color:#06c755;color:#fff}
+.share-btns button:hover{border-color:var(--pink);color:var(--pink)}
+.share-note{margin:8px 0 0;font-size:.78rem;color:var(--ink-soft)}
+.share-url{display:block;width:100%;max-width:420px;margin:10px auto 0;padding:8px 10px;font-size:.85rem;border:1px solid var(--pink-light);border-radius:8px;text-align:center}
 
 /* 🔴 フッターは「終わり」の合図。中央にそろえて、閉じた感じを出す */
 /* 🔴 フッターは「終わり」の合図。中央にそろえて、行間は詰める */
