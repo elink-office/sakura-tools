@@ -45,6 +45,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink)}
    ⚠overflow-x:hidden は position:sticky（ヘッダー）を壊すことがあるので clip を使う。
    ⭐横に動かしたい場所（明細の表など）は、その要素に overflow-x:auto を付ける */
 html{overflow-x:clip}
+/* ⭐リンクの色はサイト全体で桜色1本（2026-12-17 本人「ページ全部で同じ色に」「青ではない」）。
+   ⚠前は色を決めていないリンクがブラウザの標準の青（訪問後は紫）で出ていた（記事の本文・運営者情報・お問い合わせの案内など）。
+   ⭐いちばん弱い指定（a だけ）にしてある＝色を決めてあるリンク（ヘッダー・道しるべ・ボタン・カード・関連記事）は今までどおり */
+a{color:var(--pink)}
 body{
   margin:0; padding:0;
   /* ⭐サイトの地の文はこの1本（2026-09-08 本人「まずはフォント変えて」）。
