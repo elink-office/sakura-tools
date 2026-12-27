@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" href="../../favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SAKURA tools">
+<meta property="og:title" content="入力ミスを減らす方法｜打ち直しがなくなるF10とEscの使い方">
+<meta property="og:description" content="メールアドレスの＠が全角になる、打ち直しが多い。そんな入力ミスを減らす方法を紹介。半角と全角の見分け方、F10での一発変換、Escでの取り消し、見落としを防ぐ確認のしかたまで。">
+<meta property="og:url" content="https://sakura-tools.com/articles/input-miss/">
+<meta property="og:image" content="https://sakura-tools.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9296990556079874" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GCK29PTKBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GCK29PTKBG');
+</script>
+<title>入力ミスを減らす方法｜打ち直しがなくなるF10とEscの使い方</title>
+<meta name="description" content="メールアドレスの＠が全角になる、打ち直しが多い。そんな入力ミスを減らす方法を紹介。半角と全角の見分け方、F10での一発変換、Escでの取り消し、見落としを防ぐ確認のしかたまで。">
+<link rel="stylesheet" href="../../style.css?v=164">
+<link rel="stylesheet" href="../articles.css?v=45">
+</head>
+<body>
+<!-- ⭐記事6本目（2026-12-27）。原稿＝C:\ゆうこ社\制作室\成果物\記事\2026-12-27_記事原案_入力ミスを減らす方法.md
+     図＝img/articles/input-miss/（キーボードの絵と、F10の前後の絵。どちらも描いた図で、実際の画面ではない） -->
+<header class="site-head">
+  <div class="wrap" data-site-head></div><!-- ⭐ロゴ・右上の4つ・ツール一覧のボタンは site.js が出す（2026-10-22） -->
+  <div class="site-sub"><div class="wrap"><span class="now-long">記事</span><span class="now-short">記事</span></div></div>
+</header>
+<script src="../../site.js?v=10"></script>
+
+<main class="wrap yomu art2">
+<article class="art">
+
+  <h1>入力ミスを減らす方法｜打ち直しがなくなるF10とEscの使い方</h1>
+  <p class="meta">2026.12.27　さくらツールズ</p>
+
+  <div class="lead-box">
+    <div class="nayami">
+    <p>メールアドレスを打ったら、「＠」だけ全角になっていた。<br>
+    全部消して打ち直したら、今度は別のところを打ちまちがえた。<br>
+    何度も見直したはずなのに、送ったあとでミスに気づく。</p>
+    </div>
+    <p>入力ミスが続くと、「自分はパソコンに向いていない」と思ってしまいますよね。</p>
+    <p>でも、足りないのは注意力ではありません。<br>
+    ミスに気づく合図と、すぐに直せるキーを、まだ知らないだけなんです。</p>
+    <p><mark class="pen"><strong>半角と全角を見分ける。まちがえたらF10。迷ったらEsc。</strong></mark><br>
+    この3つが手になじむと、打ち直しの時間はぐっと短くなります。</p>
+    <div class="wakaru">
+      <p class="wakaru-t">この記事でわかること</p>
+      <ul>
+        <li>半角と全角のまちがいに、その場で気づく方法</li>
+        <li>消さずに直せるF10と、取り消しのEsc</li>
+        <li>見直しても残るミスの見つけ方</li>
+      </ul>
+    </div>
+    <p>「＠」が全角になっても、もう全部消さなくて大丈夫。<br>
+    キーを1回押せば、半角に直せます。</p>
+  </div>
+
+  <nav class="mokuji" aria-label="目次">
+    <p class="mokuji-t">目次</p>
+    <ol>
+      <li><a href="#miwake">半角と全角の見分け方</a></li>
+      <li><a href="#f10">全角で打ったらF10で変換</a></li>
+      <li><a href="#esc">迷ったらEscで取り消し</a></li>
+      <li><a href="#minaoshi">見直しだけでは残るミス</a></li>
+      <li><a href="#ai">AIに頼むときの入力</a></li>
+      <li><a href="#matome">まとめ</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="miwake">半角と全角の見分け方</h2>
+  <p>入力ミスで気づきにくいのが、半角と全角のまちがいです。</p>
+  <ul>
+    <li><strong>半角</strong>：excel@gmail.com　12345</li>
+    <li><strong>全角</strong>：ｅｘｃｅｌ＠ｇｍａｉｌ．ｃｏｍ　１２３４５</li>
+  </ul>
+  <p>並べると違いが分かるのに、「＠」1文字だけが全角だと、なかなか目に留まりません。<br>
+  人の目には同じ「＠」でも、パソコンにとっては別の文字。<br>
+  申し込みの画面で「メールアドレスが正しくありません」と出るのは、この1文字が原因かもしれません。</p>
+  <p>迷ったときの基準は、とてもシンプルです。<br>
+  <strong>数字・記号・アルファベットは半角。</strong><br>
+  まずはここから始めましょう。<br>
+  <small class="chu">※「全角で入力してください」と書いてある欄は、その指示に合わせます。</small></p>
+  <h3>予測変換は全角の合図</h3>
+  <p>日本語入力がオフのとき、文字の下に変換の候補はふつう出ません。<br>
+  メールアドレスを打っていて候補が出てきたら、黄色信号。<br>
+  「あ、全角になってる！」と、確定する前に気づけます。</p>
+  <h3>切り替えは左上のキー</h3>
+  <p>画面右下の「あ」を、マウスでクリックして切り替えていませんか。<br>
+  キーボードの左上にある【半角/全角】キーなら、マウスに持ちかえずに切り替えられます。<br>
+  1回の差は小さくても、1日に何十回もくり返す動作です。</p>
+  <figure class="zu">
+    <img src="../../img/articles/input-miss/input-miss-keys.png?v=2" width="940" height="266" loading="lazy" alt="キーボードの上のほうの絵。左上のEsc、その下の半角/全角、右のほうのF10の3つに桜色の印がついている">
+    <figcaption>この記事で使う3つのキー（キーの場所は、パソコンによって少し違います）</figcaption>
+  </figure>
+
+  <h2 id="f10">全角で打ったらF10で変換</h2>
+  <p>気をつけていても、うっかり全角で打ってしまうことはあります。<br>
+  そんなときは、消さずに【F10】キー。<br>
+  確定する前に押すと、打った文字がまとめて半角に変わります。</p>
+  <ol>
+    <li>全角のまま「１２３４５えｘせｌ＠ｇまいｌ。こｍ」と打ってしまう</li>
+    <li>Enterは押さずに【F10】を押す</li>
+    <li>「12345excel@gmail.com」に変わる</li>
+  </ol>
+  <figure class="zu">
+    <img src="../../img/articles/input-miss/input-miss-f10.png?v=2" width="940" height="289" loading="lazy" alt="全角のまま打った「１２３４５えｘせｌ＠ｇまいｌ。こｍ」が、F10を押すと「12345excel@gmail.com」に変わる図">
+    <figcaption>F10を押す前と、押したあと</figcaption>
+  </figure>
+  <p>「。」まで「.」に変わるのが、うれしいところ。<br>
+  日本語のまま打ってしまった文字も、押したキーのとおりの英数字に戻してくれます。</p>
+  <h3>押す回数で変わる大文字と小文字</h3>
+  <p>【F10】は、続けて押すと英字の形が変わります。</p>
+  <div class="hyo-wrap"><table class="hyo">
+    <tr><th>押す回数</th><th>表示</th></tr>
+    <tr><td>1回</td><td>excel</td></tr>
+    <tr><td>2回</td><td>EXCEL</td></tr>
+    <tr><td>3回</td><td>Excel</td></tr>
+  </table></div>
+  <p>商品の番号やIDを打つときも、大文字に切り替える必要がなくなります。</p>
+  <h3>F10が効かないとき</h3>
+  <p>ノートパソコンでは、【F10】を押すと音量や画面の明るさが変わることがあります。<br>
+  その場合は、【Fn】キーを押しながら【F10】を試してみてください。</p>
+  <p>押すのは、確定する前。<br>
+  Enterを押したあとでは変わりません。<br>
+  <small class="chu">※Windowsの日本語入力（Microsoft IME）での動きです。Macやほかの日本語入力では、違うことがあります。</small></p>
+  <h3>F10に貼ったマスキングテープ</h3>
+  <p>【F10】は、ホームポジションから少し離れたところにあります。<br>
+  そこで、私のキーボードの【F10】には、小さなマスキングテープを貼っています。<br>
+  今のテープは2代目。はがしてみたら、1代目の日焼けのあとが残っていました笑</p>
+  <p>講師として長く教えていても、ちょこちょこ全角で打ってしまうんです。<br>
+  ミスをゼロにするより、すぐ直せるようにしておく。<br>
+  そのほうが、気持ちもずっとラクになります。</p>
+
+  <h2 id="esc">迷ったらEscで取り消し</h2>
+  <p>入力の途中で「あ、ちがう」と気づいたら、【Esc】キーを押しましょう。<br>
+  キーボードの左上の角にあるキーです。<br>
+  Escは「Escape（エスケープ）」の略で、「逃げる」「抜け出す」という意味があります。</p>
+  <p>講座では、いつもこう伝えています。</p>
+  <blockquote>やーめた！は、Esc</blockquote>
+  <h3>Escでできること3つ</h3>
+  <ul>
+    <li><strong>入力中の文字をやめる</strong>：確定する前なら、打ちかけの文字を取り消せる。消えないときは、もう1〜2回押す</li>
+    <li><strong>開いた画面を閉じる</strong>：右クリックのメニューや「名前を付けて保存」の画面を、何もせずに閉じる</li>
+    <li><strong>全画面から元に戻る</strong>：PowerPointのスライドショーや、YouTubeの全画面を終わらせる</li>
+  </ul>
+  <p>どれも「やーめた！」のひと言で覚えられます。</p>
+  <p>あわてて別の場所をクリックすると、打ちかけの文字がそのまま入ってしまうことがあります。<br>
+  たとえばExcelでは、数字の入ったマスにうっかり手が当たっても、Enterの前に【Esc】を押せば元の数字のまま。<br>
+  表を壊してしまう前に、引き返せます。</p>
+
+  <h2 id="minaoshi">見直しだけでは残るミス</h2>
+  <p>「ちゃんと見直したのに、ミスが残っていた」<br>
+  これも、注意力のせいとは言いきれません。</p>
+  <p>大学生195人に、データの入力をしてもらった研究があります。<br>
+  比べたのは、次の3つの方法でした。</p>
+  <ul>
+    <li>1回だけ入力する</li>
+    <li>入力したあと、目で見比べて確認する</li>
+    <li>同じものを2回入力して、くい違いを確かめる</li>
+  </ul>
+  <p>結果は、少し意外なものです。<br>
+  <mark class="pen"><strong>目で見比べた人のミスは、2回入力した人の約30倍。</strong></mark><br>
+  しかも、1回だけ入力した人と、はっきりした差がありませんでした（Barchard・Pace、2011年）。</p>
+  <p>自分で打った文字は、「合っているはず」と思って読んでしまいがちです。<br>
+  目だけに頼らない確かめ方を、1つ持っておきましょう。</p>
+  <h3>大事なところだけ2回入力</h3>
+  <p>全部を2回打つのは、現実的ではありません。<br>
+  2回打つのは、まちがえると困るところだけで十分です。</p>
+  <ul>
+    <li>メールアドレス</li>
+    <li>電話番号</li>
+    <li>金額</li>
+    <li>振込先の口座番号</li>
+  </ul>
+  <p>申し込みの画面で「確認のため、もう一度入力してください」と出てくるのも、同じ考え方。<br>
+  あの欄にコピーして貼り付けると、まちがいもそのままコピーされてしまいます。<br>
+  面倒でも、2回目は自分の手で打つ。それが、確実な確認になります。</p>
+
+  <h2 id="ai">AIに頼むときの入力</h2>
+  <p>文章も表も、AIに頼めば作ってくれる時代になりました。<br>
+  それでも、頼む言葉を打つのは自分の指です。</p>
+  <p>少しくらいの打ちまちがいなら、AIは意味をくみ取ってくれます。<br>
+  ただし、くみ取れないものもあります。数字と名前です。<br>
+  「15,000円」を「1,500円」と打てば、AIは1,500円の見積書を作ります。<br>
+  正しい金額を知っているのは、頼んだ人だけだからです。</p>
+  <p>AIに頼む前に見直すなら、<strong>数字・名前・日付の3つ</strong>。<br>
+  ここが合っていれば、やり直しはぐんと減ります。</p>
+  <p>さくらツールズのツールも、AIに指示をして作っています。<br>
+  プログラムは1行も書いていません。<br>
+  何を作るかを決めて、「ここは違う」とひたすら打ち続ける。<br>
+  AIと仕事をするようになって、入力する量はむしろ増えました。</p>
+
+  <section class="matome">
+    <h2 id="matome">まとめ</h2>
+  <ul>
+    <li>数字・記号・アルファベットは半角</li>
+    <li>予測変換が出たら、全角になっている合図</li>
+    <li>全角で打ったら、確定する前に【F10】</li>
+    <li>迷ったら「やーめた！」で【Esc】</li>
+    <li>まちがえると困るところだけ、2回入力</li>
+  </ul>
+  <p>入力ミスは、気をつけるだけではなかなか減りません。<br>
+  気づく合図と、直すキーを知っておく。<br>
+  それだけで、打ち直しにかけていた時間を、本来の仕事に使えるようになります。</p>
+  <p>まずは次にメールアドレスを打つとき、【F10】を1回押してみてください。</p>
+  <p>打ちまちがいそのものを減らしたい人は、<a href="../home-position/">タッチタイピングへの近道</a>もどうぞ。<br>
+  さくらタイピングでは、ミスの分を差し引いた「本当の速さ」が分かります。</p>
+    <p class="cta"><a href="../../typing/">タッチタイピングを練習する</a></p>
+  </section>
+
+  <section class="sanko">
+    <p class="sanko-t">参考</p>
+    <ul>
+      <li><a href="https://support.microsoft.com/ja-jp/windows/microsoft-日本語-ime-da40471d-6b91-4042-ae8b-713a96476916" target="_blank" rel="noopener">Microsoft サポート「Microsoft 日本語 IME」</a></li>
+      <li><a href="https://www.fmworld.net/cs/azbyclub/qanavi/jsp/qacontents.jsp?PID=6508-2610" target="_blank" rel="noopener">富士通 FMVサポート（F9・F10キーでの英字の変換）</a></li>
+      <li><a href="https://doi.org/10.1016/j.chb.2011.04.004" target="_blank" rel="noopener">Barchard, K. A., &amp; Pace, L. A. (2011). Preventing human error: The impact of data entry methods on data accuracy and statistical results. Computers in Human Behavior, 27(5), 1834-1839.</a></li>
+    </ul>
+  </section>
+
+  <div class="t-ad"></div>
+
+  <p class="after"><a href="../">← 記事一覧へ</a>　<a href="../../typing/">さくらタイピングへ</a></p>
+</article>
+  <aside class="toc-side" aria-label="目次"></aside>
+</main>
+
+<footer data-site-footer></footer>
+<script src="../articles.js?v=9"></script>
+</body>
+</html>
